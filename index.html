@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shader Playground</title>
+    <meta
+      name="description"
+      content="Live GLSL fragment-shader editor with uniform sliders, error surfacing, and shareable URLs."
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="layout">
+      <div id="left">
+        <div id="editor" aria-label="GLSL fragment shader editor"></div>
+        <pre id="log" role="status" aria-live="polite"></pre>
+      </div>
+      <div id="right">
+        <canvas id="view"></canvas>
+        <div id="uniforms" aria-label="Shader uniforms"></div>
+        <div id="bar">
+          <button id="share" type="button">Copy share link</button>
+          <span id="hint">edits run live · uniforms below</span>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

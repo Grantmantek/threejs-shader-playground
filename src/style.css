@@ -1,0 +1,149 @@
+:root {
+  color-scheme: dark;
+  --bg: #0d0f16;
+  --panel: #12151f;
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #e7e9ee;
+  --muted: #99a0ad;
+  --err: #ff8f8f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+#layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100vh;
+}
+
+@media (max-width: 800px) {
+  #layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+}
+
+#left {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  min-height: 0;
+}
+
+#editor {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* CodeMirror fills its container. */
+.cm-editor {
+  height: 100%;
+  font-size: 13px;
+}
+
+#log {
+  margin: 0;
+  padding: 8px 12px;
+  min-height: 2.4em;
+  max-height: 8em;
+  overflow: auto;
+  background: #0a0c12;
+  border-top: 1px solid var(--border);
+  color: var(--err);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+#log:empty::before {
+  content: "no errors";
+  color: #5bd68a;
+}
+
+#right {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+#view {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: block;
+}
+
+#uniforms {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.uniform {
+  display: grid;
+  grid-template-columns: 40px 1fr 48px;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+
+.uniform label {
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+}
+
+.uniform output {
+  text-align: right;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  width: 100%;
+}
+
+#bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+}
+
+#hint {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  color: #14161d;
+  background: #7aa2f7;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+:focus-visible {
+  outline: 2px solid #7aa2f7;
+  outline-offset: 2px;
+}
